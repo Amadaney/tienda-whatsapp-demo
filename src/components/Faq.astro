@@ -1,0 +1,69 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const items = ([1, 2, 3, 4, 5] as const).map((n) => ({
+  q: t(`faq.${n}.q`),
+  a: t(`faq.${n}.a`),
+}));
+---
+
+<section class="section section--surface" id="preguntas" aria-labelledby="faq-title">
+  <div class="wrap faq">
+    <h2 id="faq-title">{t('faq.title')}</h2>
+    <div class="list">
+      {items.map((item) => (
+        <details>
+          <summary>
+            <span>{item.q}</span>
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+              <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    display: grid;
+    gap: 40px;
+  }
+  @media (min-width: 900px) {
+    .faq { grid-template-columns: 4fr 7fr; gap: 64px; align-items: start; }
+  }
+  .list { border-top: 1.5px solid var(--ink); }
+  details { border-bottom: 1px solid var(--line); }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 64px;
+    padding-block: 16px;
+    font-size: 1.125rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary svg {
+    flex: none;
+    transition: transform 0.3s var(--ease);
+  }
+  details[open] summary svg { transform: rotate(45deg); }
+  summary:hover span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+  details p {
+    max-width: 36em;
+    padding-bottom: 24px;
+    color: var(--muted);
+  }
+</style>
