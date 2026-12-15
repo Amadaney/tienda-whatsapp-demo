@@ -141,6 +141,7 @@ const config = {
     document.querySelectorAll<HTMLElement>('[data-cart-total-bar]').forEach((el) => (el.textContent = total));
     totalOut.textContent = total;
     phoneBar.hidden = count === 0;
+    document.documentElement.classList.toggle('has-cart-bar', count > 0);
     empty.hidden = count > 0;
     form.hidden = count === 0;
 
@@ -242,6 +243,8 @@ const config = {
       nameInput.focus();
       return;
     }
+    nameError.hidden = true;
+    nameInput.removeAttribute('aria-invalid');
     const data = new FormData(form);
     const delivery = data.get('delivery') === 'home' ? config.text.home : config.text.pickup;
     const note = String(data.get('note') ?? '').trim();
@@ -406,5 +409,8 @@ const config = {
   .phone-bar .btn { font-variant-numeric: tabular-nums; }
   @media (min-width: 900px) {
     .phone-bar { display: none; }
+  }
+  @media (max-width: 899px) {
+    :global(html.has-cart-bar body) { padding-bottom: 80px; }
   }
 </style>
