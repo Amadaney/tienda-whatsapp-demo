@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import credits from '../data/credits.json';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+---
+
+<Base
+  lang={lang}
+  title={es ? 'Créditos de las fotos · Dulce Cacao (demo)' : 'Photo credits · Dulce Cacao (demo)'}
+  description={es ? 'Autores y licencias de las fotos usadas en la demo de Dulce Cacao.' : 'Authors and licences of the photos used in the Dulce Cacao demo.'}
+  altHref={es ? '/en/credits/' : '/creditos/'}
+>
+  <section class="section">
+    <div class="wrap">
+      <h1>{es ? 'Créditos de las fotos' : 'Photo credits'}</h1>
+      <p class="lead intro">
+        {es
+          ? 'Fotos libres de Wikimedia Commons, usadas como muestra hasta tener las fotos propias del negocio.'
+          : 'Free photos from Wikimedia Commons, used as stand-ins until the business has its own.'}
+      </p>
+      <ul class="list">
+        {credits.map((c) => (
+          <li>
+            <a class="text-link" href={c.source} target="_blank" rel="noopener noreferrer">{c.title}</a>
+            <span>{es ? 'por' : 'by'} {c.author} · <a class="text-link" href={c.licenseUrl} target="_blank" rel="noopener noreferrer">{c.license}</a></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 { font-size: var(--t-h2); }
+  .intro { margin: 16px 0 40px; }
+  .list { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .list li { display: grid; gap: 4px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+  .list span { color: var(--muted); font-size: 0.9375rem; }
+  .list a { overflow-wrap: anywhere; }
+</style>
