@@ -61,14 +61,10 @@ const ogUrl = new URL(og.src, Astro.site);
   <body>
     <a class="skip-link" href="#main">{t('skip')}</a>
     <Header lang={lang} altHref={altHref} />
-    <main id="main" tabindex="-1">
+    <main id="main">
       <slot />
     </main>
     <Footer lang={lang} />
     <CartDrawer lang={lang} />
   </body>
 </html>
-
-<style>
-  main:focus { outline: none; }
-</style>

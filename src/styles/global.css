@@ -7,7 +7,7 @@
   --surface: #dad5ca;
   --card: #ede9e2;
   --ink: #2a1d17;
-  --muted: #5e5047;
+  --muted: #4a3c34;
   --line: rgb(42 29 23 / 0.18);
   --accent: #456f3a;
   --accent-hover: #3a5f30;
@@ -139,6 +139,19 @@ select {
   line-height: 1.55;
   color: var(--muted);
   max-width: 34em;
+}
+
+/* Divisiones en dos columnas: siempre 5 + 7 de 12, alineadas arriba,
+   para que todas las secciones compartan la misma línea vertical. */
+@media (min-width: 900px) {
+  .split {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+  .split > :first-child { grid-column: 1 / span 5; padding-right: 24px; }
+  .split > :last-child { grid-column: 6 / -1; }
 }
 
 /* Fila de encabezado de sección: título a la izquierda, texto corto a la derecha */
