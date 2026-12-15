@@ -1,0 +1,17 @@
+{
+  "name": "tienda-whatsapp-demo",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dulce Cacao: demo shop with orders by WhatsApp (Astro).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.5.1"
+  }
+}
