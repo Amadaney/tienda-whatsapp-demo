@@ -19,3 +19,6 @@ Thumbs.db
 shots/
 npm-debug.log*
 .claude/
+
+# Netlify CLI (local)
+.netlify/

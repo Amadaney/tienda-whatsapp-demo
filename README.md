@@ -1,12 +1,18 @@
 # Dulce Cacao — small shop with WhatsApp orders (demo)
 
+**🔗 Live demo / Demo en vivo: [dulce-cacao-demo.netlify.app](https://dulce-cacao-demo.netlify.app)** · Guía en español: [GUIA-ES.md](GUIA-ES.md)
+
+<p align="center">
+  <a href="https://dulce-cacao-demo.netlify.app"><img src="docs/preview-desktop.png" width="76%" alt="Dulce Cacao: desktop view"></a>
+  <a href="https://dulce-cacao-demo.netlify.app"><img src="docs/preview-mobile.png" width="22%" alt="Dulce Cacao: mobile view"></a>
+</p>
+
 A one-page online shop for a small business. Customers browse the products, build an order in the browser and send it to the shop as a ready-made WhatsApp message. No payments, no accounts, no backend.
 
 **Demo project by Linda Liu.** "Dulce Cacao" is a fictional Ecuadorian craft chocolate shop. The phone number, the reviews and the opening hours are examples, not real data. It is built to be reused as a template for real small businesses (bakeries, coffee shops, florists, local stores).
 
 | Desktop | Mobile |
 |---|---|
-| ![Desktop hero](docs/screenshots/desktop-hero.jpg) | ![Mobile hero](docs/screenshots/mobile-hero.jpg) |
 | ![Desktop catalog with filters](docs/screenshots/desktop-catalog.jpg) | ![Mobile order panel](docs/screenshots/mobile-order.jpg) |
 
 ## What it does
