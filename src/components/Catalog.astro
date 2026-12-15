@@ -56,7 +56,7 @@ const normalize = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLo
           data-search={normalize(`${p.name[lang]} ${p.description[lang]} ${catLabel(p.category)}`)}
         >
           <div class="card__photo">
-            <Image src={photo(p.image)} widths={[320, 480, 640]} sizes="(min-width: 1100px) 282px, (min-width: 700px) 30vw, 46vw" alt="" loading="lazy" />
+            <Image src={photo(p.image)} width={640} height={640} fit="cover" widths={[320, 480, 640]} sizes="(min-width: 1100px) 282px, (min-width: 700px) 30vw, 46vw" alt="" loading="lazy" />
           </div>
           <div class="card__body">
             <p class="card__cat">{catLabel(p.category)}</p>
@@ -228,6 +228,7 @@ const normalize = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLo
     padding: 40px 0;
     font-size: 1.125rem;
   }
+  .empty[hidden] { display: none; }
 </style>
 
 <script>
