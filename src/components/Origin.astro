@@ -11,7 +11,7 @@ const t = useTranslations(lang);
 ---
 
 <section class="section band-dark" id="origen" aria-labelledby="origin-title">
-  <div class="wrap origin">
+  <div class="wrap origin split">
     <div class="origin__text">
       <h2 id="origin-title">{t('origin.title')}</h2>
       <p>{t('origin.text')}</p>
@@ -35,9 +35,8 @@ const t = useTranslations(lang);
     background: var(--inv-bg);
     color: var(--inv-ink);
   }
-  .origin {
-    display: grid;
-    gap: 40px;
+  @media (max-width: 899px) {
+    .origin { display: grid; gap: 40px; }
   }
   .origin__text {
     display: grid;
@@ -63,7 +62,6 @@ const t = useTranslations(lang);
   .trio__c { aspect-ratio: 1; }
 
   @media (min-width: 900px) {
-    .origin { grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
     .trio { gap: 24px; }
   }
 </style>

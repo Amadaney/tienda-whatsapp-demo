@@ -11,7 +11,7 @@ const t = useTranslations(lang);
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="wrap hero__grid">
+  <div class="wrap hero__grid split">
     <div class="hero__text" data-enter>
       <p class="eyebrow">{t('hero.eyebrow')}</p>
       <h1 id="hero-title">{t('hero.title')}</h1>
@@ -44,17 +44,15 @@ const t = useTranslations(lang);
   .hero {
     padding-block: clamp(32px, 5vw, 64px) clamp(56px, 8vw, 96px);
   }
-  .hero__grid {
-    display: grid;
-    gap: 40px;
-    align-items: center;
+  @media (max-width: 899px) {
+    .hero__grid { display: grid; gap: 40px; }
   }
   .hero__text {
     display: grid;
     gap: 24px;
     justify-items: start;
   }
-  .hero__text h1 { max-width: 11em; }
+  .hero__text h1 { max-width: 11em; font-size: clamp(2.5rem, 1.5rem + 3vw, 4.25rem); }
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
@@ -80,11 +78,7 @@ const t = useTranslations(lang);
   }
 
   @media (min-width: 900px) {
-    .hero__grid {
-      grid-template-columns: 5fr 6fr;
-      gap: 56px;
-      min-height: calc(100svh - var(--header-h) - 120px);
-    }
+    .hero__text { padding-top: clamp(24px, 4vw, 64px); }
     .hero__photo { aspect-ratio: 4 / 5; max-height: 76svh; width: 100%; }
   }
 
