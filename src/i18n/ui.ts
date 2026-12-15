@@ -92,6 +92,7 @@ const es = {
   'visit.email': 'Correo',
   'visit.map': 'Ver el barrio en el mapa',
   'visit.exampleNumber': 'número de ejemplo',
+  'visit.write': 'Escribir por WhatsApp',
   'visit.alt': 'Mazorcas de cacao maduras en el árbol',
   'visit.hoursNote': 'Horario de ejemplo.',
 
@@ -216,6 +217,7 @@ const en: Record<keyof typeof es, string> = {
   'visit.email': 'Email',
   'visit.map': 'See the area on the map',
   'visit.exampleNumber': 'sample number',
+  'visit.write': 'Message us on WhatsApp',
   'visit.alt': 'Ripe cacao pods on the tree',
   'visit.hoursNote': 'Sample opening hours.',
 
