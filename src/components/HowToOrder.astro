@@ -1,0 +1,59 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const steps = [
+  { title: t('how.1.title'), text: t('how.1.text') },
+  { title: t('how.2.title'), text: t('how.2.text') },
+  { title: t('how.3.title'), text: t('how.3.text') },
+];
+---
+
+<section class="section section--surface" id="como-pedir" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title" class="title">{t('how.title')}</h2>
+    <ol class="steps">
+      {steps.map((s, i) => (
+        <li class="step">
+          <span class="step__num" aria-hidden="true">{i + 1}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .title { max-width: 14em; margin-bottom: clamp(40px, 6vw, 72px); }
+  .steps {
+    display: grid;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 800px) {
+    .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  }
+  .step {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    padding-top: 20px;
+    border-top: 1.5px solid var(--ink);
+  }
+  .step__num {
+    font: 400 clamp(4.5rem, 3rem + 5vw, 8rem)/0.85 var(--font-display);
+    letter-spacing: -0.04em;
+    color: var(--accent);
+    font-variant-numeric: lining-nums;
+  }
+  .step h3 { font-size: 1.25rem; }
+  .step p { color: var(--muted); max-width: 30em; }
+</style>

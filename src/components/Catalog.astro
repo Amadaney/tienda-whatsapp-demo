@@ -1,0 +1,276 @@
+---
+import { Image } from 'astro:assets';
+import products from '../data/products.json';
+import { photo } from '../lib/photos';
+import { formatPrice, useTranslations, type Lang, type UIKey } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const categories = ['barras', 'bebidas', 'reposteria', 'cacao'] as const;
+const catLabel = (c: string) => t(`cat.${c}` as UIKey);
+
+// Texto sin tildes ni mayúsculas para que la búsqueda encuentre "canela" o "cáñela".
+const normalize = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+---
+
+<section class="section" id="catalogo" aria-labelledby="catalog-title">
+  <div class="wrap">
+    <div class="head-row">
+      <h2 id="catalog-title">{t('catalog.title')}</h2>
+      <p class="lead">{t('catalog.lead')}</p>
+    </div>
+
+    <div class="toolbar" data-catalog-toolbar>
+      <div class="search">
+        <label for="catalog-search">{t('catalog.search')}</label>
+        <div class="search__field">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+            <path d="m13.5 13.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+          </svg>
+          <input id="catalog-search" type="search" autocomplete="off" placeholder={t('catalog.searchPlaceholder')} data-catalog-search />
+        </div>
+      </div>
+      <div class="filters" role="group" aria-label={t('catalog.filter')}>
+        <button type="button" class="chip" aria-pressed="true" data-filter="all">{t('catalog.all')}</button>
+        {categories.map((c) => (
+          <button type="button" class="chip" aria-pressed="false" data-filter={c}>{catLabel(c)}</button>
+        ))}
+      </div>
+    </div>
+
+    <p class="status" role="status" aria-live="polite">
+      <span data-catalog-count>{products.length}</span> {t('catalog.count')}
+    </p>
+
+    <ul class="grid" data-catalog-grid>
+      {products.map((p) => (
+        <li
+          class="card"
+          data-product={p.id}
+          data-category={p.category}
+          data-search={normalize(`${p.name[lang]} ${p.description[lang]} ${catLabel(p.category)}`)}
+        >
+          <div class="card__photo">
+            <Image src={photo(p.image)} width={640} height={640} fit="cover" widths={[320, 480, 640]} sizes="(min-width: 1100px) 282px, (min-width: 700px) 30vw, 46vw" alt="" loading="lazy" />
+          </div>
+          <div class="card__body">
+            <p class="card__cat">{catLabel(p.category)}</p>
+            <h3 class="card__name">{p.name[lang]}</h3>
+            <p class="card__desc">{p.description[lang]}</p>
+            <div class="card__foot">
+              <p class="card__price">{formatPrice(p.price)}</p>
+              <button
+                type="button"
+                class="btn btn--outline btn--small add"
+                data-add={p.id}
+                aria-label={`${t('catalog.addTo')} ${p.name[lang]}`}
+              >
+                <span data-add-label>{t('catalog.add')}</span>
+              </button>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="empty" data-catalog-empty hidden>
+      <p>{t('catalog.empty')}</p>
+      <button type="button" class="btn btn--outline" data-catalog-clear>{t('catalog.clear')}</button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .toolbar {
+    display: grid;
+    gap: 20px;
+    align-items: end;
+    margin-bottom: 16px;
+  }
+  @media (min-width: 900px) {
+    .toolbar { grid-template-columns: minmax(260px, 360px) 1fr; gap: 40px; }
+    .filters { justify-content: flex-end; }
+  }
+  .search label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .search__field { position: relative; }
+  .search__field svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .search input {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px 10px 42px;
+    border: 1.5px solid var(--line);
+    border-radius: 4px;
+    background: var(--card);
+    font-size: 1rem;
+  }
+  .search input::placeholder { color: var(--muted); opacity: 1; }
+  .search input:hover { border-color: var(--muted); }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 4px;
+    background: transparent;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .chip:hover { border-color: var(--ink); }
+  .chip[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--inv-ink);
+  }
+
+  .status {
+    margin-bottom: 24px;
+    font-size: 0.875rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 700px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; } }
+  @media (min-width: 1100px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  }
+  .card[hidden] { display: none; }
+  .card__photo {
+    overflow: hidden;
+    aspect-ratio: 1;
+    background: var(--surface);
+  }
+  .card__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease);
+  }
+  .card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 16px 18px;
+  }
+  .card__cat {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .card__name { font-size: 1.0625rem; line-height: 1.35; }
+  .card__desc { font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
+  .card__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 14px;
+  }
+  .card__price {
+    font: 500 1.375rem/1 var(--font-display);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .add.is-added { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+  @media (max-width: 519px) {
+    .card__body { padding: 12px 12px 14px; }
+    .card__foot .add { width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -18px rgb(42 29 23 / 0.5); }
+    .card:hover .card__photo :global(img) { transform: scale(1.03); }
+  }
+
+  .empty {
+    display: grid;
+    justify-items: start;
+    gap: 16px;
+    padding: 40px 0;
+    font-size: 1.125rem;
+  }
+  .empty[hidden] { display: none; }
+</style>
+
+<script>
+  // Filtro por categoría + búsqueda. Las tarjetas ya están en el HTML; aquí solo se ocultan o muestran.
+  const grid = document.querySelector<HTMLElement>('[data-catalog-grid]');
+  if (grid) {
+    const cards = [...grid.querySelectorAll<HTMLElement>('[data-product]')];
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const search = document.querySelector<HTMLInputElement>('[data-catalog-search]')!;
+    const count = document.querySelector<HTMLElement>('[data-catalog-count]')!;
+    const empty = document.querySelector<HTMLElement>('[data-catalog-empty]')!;
+    let category = 'all';
+
+    const normalize = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+
+    function apply() {
+      const query = normalize(search.value);
+      let visible = 0;
+      for (const card of cards) {
+        const okCategory = category === 'all' || card.dataset.category === category;
+        const okSearch = !query || (card.dataset.search ?? '').includes(query);
+        card.hidden = !(okCategory && okSearch);
+        if (!card.hidden) visible++;
+      }
+      count.textContent = String(visible);
+      empty.hidden = visible > 0;
+    }
+
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        category = chip.dataset.filter ?? 'all';
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+        apply();
+      }),
+    );
+    search.addEventListener('input', apply);
+    document.querySelector('[data-catalog-clear]')?.addEventListener('click', () => {
+      search.value = '';
+      category = 'all';
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === 'all')));
+      apply();
+      search.focus();
+    });
+  }
+</script>

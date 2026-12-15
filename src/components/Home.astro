@@ -1,0 +1,28 @@
+---
+// La página de inicio completa. La usan /index.astro (español) y /en/index.astro (inglés).
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Catalog from './Catalog.astro';
+import HowToOrder from './HowToOrder.astro';
+import Origin from './Origin.astro';
+import Reviews from './Reviews.astro';
+import Faq from './Faq.astro';
+import Visit from './Visit.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Base lang={lang} title={t('meta.title')} description={t('meta.description')} altHref={lang === 'es' ? '/en/' : '/'}>
+  <Hero lang={lang} />
+  <Catalog lang={lang} />
+  <HowToOrder lang={lang} />
+  <Origin lang={lang} />
+  <Reviews lang={lang} />
+  <Faq lang={lang} />
+  <Visit lang={lang} />
+</Base>

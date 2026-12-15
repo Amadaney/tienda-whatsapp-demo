@@ -18,3 +18,4 @@ Thumbs.db
 .taste-skill/
 shots/
 npm-debug.log*
+.claude/

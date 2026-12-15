@@ -1,0 +1,112 @@
+[
+  {
+    "id": "barra-70",
+    "category": "barras",
+    "price": 6.5,
+    "image": "barra-70",
+    "name": { "es": "Barra 70 % cacao Nacional", "en": "70% Nacional cacao bar" },
+    "description": {
+      "es": "80 g. Notas a frutos rojos y flores. Solo cacao y panela.",
+      "en": "80 g. Red fruit and floral notes. Just cacao and panela."
+    }
+  },
+  {
+    "id": "mix-frutos-secos",
+    "category": "barras",
+    "price": 8.5,
+    "image": "mix-frutos-secos",
+    "name": { "es": "Trozos con almendras y nueces", "en": "Chunks with almonds and walnuts" },
+    "description": {
+      "es": "150 g de chocolate 60 % partido a mano con frutos secos tostados.",
+      "en": "150 g of hand-broken 60% chocolate with toasted nuts."
+    }
+  },
+  {
+    "id": "bombas-chocolate",
+    "category": "bebidas",
+    "price": 9,
+    "image": "bombas-chocolate",
+    "name": { "es": "Bombas de chocolate caliente", "en": "Hot chocolate bombs" },
+    "description": {
+      "es": "Caja de 3. Se abren en leche caliente con malvaviscos dentro.",
+      "en": "Box of 3. They melt open in hot milk, marshmallows inside."
+    }
+  },
+  {
+    "id": "chocolate-taza",
+    "category": "bebidas",
+    "price": 7.5,
+    "image": "chocolate-taza",
+    "name": { "es": "Chocolate para taza", "en": "Drinking chocolate" },
+    "description": {
+      "es": "250 g en tabletas para disolver. Rinde 10 tazas espesas.",
+      "en": "250 g tablets to melt. Makes 10 thick cups."
+    }
+  },
+  {
+    "id": "mezcla-canela",
+    "category": "bebidas",
+    "price": 6,
+    "image": "mezcla-canela",
+    "name": { "es": "Mezcla de cacao con canela", "en": "Cacao and cinnamon mix" },
+    "description": {
+      "es": "300 g de cacao en polvo, canela y panela. Lista con leche o agua.",
+      "en": "300 g of cacao powder, cinnamon and panela. Mix with milk or water."
+    }
+  },
+  {
+    "id": "torta-entera",
+    "category": "reposteria",
+    "price": 28,
+    "image": "torta-entera",
+    "name": { "es": "Torta de chocolate entera", "en": "Whole chocolate cake" },
+    "description": {
+      "es": "8 porciones, cubierta de ganache 64 %. Pedido con 24 h.",
+      "en": "Serves 8, covered in 64% ganache. Order 24 h ahead."
+    }
+  },
+  {
+    "id": "torta-trufada",
+    "category": "reposteria",
+    "price": 4.5,
+    "image": "torta-trufada",
+    "name": { "es": "Porción de torta trufada", "en": "Truffle cake slice" },
+    "description": {
+      "es": "Bizcocho húmedo, mousse de chocolate y virutas por encima.",
+      "en": "Moist sponge, chocolate mousse and shavings on top."
+    }
+  },
+  {
+    "id": "muffins",
+    "category": "reposteria",
+    "price": 12,
+    "image": "muffins",
+    "name": { "es": "Muffins de doble chocolate", "en": "Double chocolate muffins" },
+    "description": {
+      "es": "Caja de 6, con chispas de chocolate 70 % por dentro.",
+      "en": "Box of 6, with 70% chocolate chips inside."
+    }
+  },
+  {
+    "id": "nibs",
+    "category": "cacao",
+    "price": 5,
+    "image": "nibs",
+    "name": { "es": "Nibs de cacao tostado", "en": "Roasted cacao nibs" },
+    "description": {
+      "es": "200 g. Crujientes y amargos, para granola, yogur o helado.",
+      "en": "200 g. Crunchy and bitter, for granola, yogurt or ice cream."
+    }
+  },
+  {
+    "id": "cacao-grano",
+    "category": "cacao",
+    "price": 7,
+    "image": "cacao-grano",
+    "name": { "es": "Cacao en grano fermentado", "en": "Fermented cacao beans" },
+    "description": {
+      "es": "250 g de grano seco, listo para tostar y moler en casa.",
+      "en": "250 g of dried beans, ready to roast and grind at home."
+    }
+  }
+]

@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '../lib/photos';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="section band-dark" id="origen" aria-labelledby="origin-title">
+  <div class="wrap origin split">
+    <div class="origin__text">
+      <h2 id="origin-title">{t('origin.title')}</h2>
+      <p>{t('origin.text')}</p>
+    </div>
+    <div class="trio">
+      <div class="trio__a">
+        <Image src={photo('mazorca-amarilla')} widths={[400, 600, 900]} sizes="(min-width: 900px) 30vw, 60vw" alt={t('origin.alt1')} loading="lazy" />
+      </div>
+      <div class="trio__b">
+        <Image src={photo('manos-granos')} widths={[400, 600, 800]} sizes="(min-width: 900px) 24vw, 40vw" alt={t('origin.alt2')} loading="lazy" />
+      </div>
+      <div class="trio__c">
+        <Image src={photo('granos-saco')} widths={[400, 600, 800]} sizes="(min-width: 900px) 24vw, 40vw" alt={t('origin.alt3')} loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .band-dark {
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+  }
+  @media (max-width: 899px) {
+    .origin { display: grid; gap: 40px; }
+  }
+  .origin__text {
+    display: grid;
+    gap: 24px;
+    align-content: start;
+  }
+  .origin__text p {
+    font-size: var(--t-lead);
+    line-height: 1.6;
+    color: var(--inv-muted);
+    max-width: 30em;
+  }
+  .trio {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 16px;
+  }
+  .trio > div { overflow: hidden; background: #352822; }
+  .trio :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .trio__a { grid-row: 1 / span 2; aspect-ratio: 2 / 3; }
+  .trio__b,
+  .trio__c { aspect-ratio: 1; }
+
+  @media (min-width: 900px) {
+    .trio { gap: 24px; }
+  }
+</style>
