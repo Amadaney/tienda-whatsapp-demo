@@ -1,0 +1,420 @@
+{
+  "business": {
+    "name": "Dulce Cacao",
+    "whatsapp": "593990000000",
+    "address": {
+      "es": "La Floresta, Quito",
+      "en": "La Floresta, Quito"
+    },
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=La+Floresta+Quito",
+    "email": "hola@dulce-cacao.example",
+    "instagram": "",
+    "delivery": {
+      "es": "Entrega en Quito en 24 h",
+      "en": "Delivery in Quito within 24 h"
+    },
+    "timezone": "America/Guayaquil"
+  },
+  "notice": {
+    "on": false,
+    "text": {
+      "es": "Este sábado atendemos hasta las 12:00.",
+      "en": "This Saturday we close at 12:00."
+    }
+  },
+  "hero": {
+    "title": {
+      "es": "Chocolate de Quito, hecho a mano",
+      "en": "Handmade chocolate from Quito"
+    },
+    "lead": {
+      "es": "Tortas, barras y brownies con cacao Nacional de Esmeraldas. Arma tu pedido y envíalo por WhatsApp.",
+      "en": "Cakes, bars and brownies made with Nacional cacao from Esmeraldas. Build your order and send it by WhatsApp."
+    },
+    "image": {
+      "src": "/img/productos/portada.webp",
+      "small": "/img/productos/portada-800.webp",
+      "cutout": true
+    }
+  },
+  "story": {
+    "title": {
+      "es": "Del árbol a la barra",
+      "en": "From the tree to the bar"
+    },
+    "text": {
+      "es": "Trabajamos con cacao Nacional, la variedad fina de aroma de la costa ecuatoriana. El grano se fermenta y se seca con calma, se tuesta en lotes pequeños y se endulza con panela.",
+      "en": "We work with Nacional cacao, the fine-flavour variety from the Ecuadorian coast. The beans are fermented and dried slowly, roasted in small batches and sweetened with panela."
+    }
+  },
+  "categories": [
+    {
+      "id": "tortas",
+      "name": {
+        "es": "Tortas",
+        "en": "Cakes"
+      },
+      "color": "rosa"
+    },
+    {
+      "id": "chocolates",
+      "name": {
+        "es": "Chocolates",
+        "en": "Chocolates"
+      },
+      "color": "caramelo"
+    },
+    {
+      "id": "horneados",
+      "name": {
+        "es": "Horneados",
+        "en": "Bakes"
+      },
+      "color": "malva"
+    },
+    {
+      "id": "bebidas",
+      "name": {
+        "es": "Cacao y bebidas",
+        "en": "Cacao and drinks"
+      },
+      "color": "pistacho"
+    }
+  ],
+  "products": [
+    {
+      "id": "barra-70",
+      "category": "chocolates",
+      "name": {
+        "es": "Barra 70 % cacao Nacional",
+        "en": "70% Nacional cacao bar"
+      },
+      "description": {
+        "es": "80 g. Notas a frutos rojos y flores. Solo cacao y panela.",
+        "en": "80 g. Red fruit and floral notes. Just cacao and panela."
+      },
+      "price": 6.5,
+      "image": {
+        "src": "/img/productos/barra-70.webp",
+        "small": "/img/productos/barra-70-480.webp",
+        "cutout": true
+      },
+      "available": true
+    },
+    {
+      "id": "trufas",
+      "category": "chocolates",
+      "name": {
+        "es": "Trufas con escamas",
+        "en": "Flaked chocolate truffles"
+      },
+      "description": {
+        "es": "Caja de 6. Centro cremoso, cubiertas a mano.",
+        "en": "Box of 6. Creamy centre, coated by hand."
+      },
+      "price": 11,
+      "image": {
+        "src": "/img/productos/trufa.webp",
+        "small": "/img/productos/trufa-480.webp",
+        "cutout": true
+      },
+      "available": true
+    },
+    {
+      "id": "torta-pistacho",
+      "category": "tortas",
+      "name": {
+        "es": "Torta de ganache y pistacho",
+        "en": "Ganache and pistachio cake"
+      },
+      "description": {
+        "es": "10 porciones, ganache 64 % y pistacho tostado. Pedido con 24 h.",
+        "en": "Serves 10, 64% ganache and toasted pistachio. Order 24 h ahead."
+      },
+      "price": 32,
+      "image": {
+        "src": "/img/productos/torta-pistacho.webp",
+        "small": "/img/productos/torta-pistacho-480.webp",
+        "cutout": true
+      },
+      "available": true
+    },
+    {
+      "id": "torta-nuez",
+      "category": "tortas",
+      "name": {
+        "es": "Torta de nuez y caramelo",
+        "en": "Walnut and caramel cake"
+      },
+      "description": {
+        "es": "10 porciones, crema de vainilla y nueces. Pedido con 24 h.",
+        "en": "Serves 10, vanilla cream and walnuts. Order 24 h ahead."
+      },
+      "price": 29,
+      "image": {
+        "src": "/img/productos/torta-nuez.webp",
+        "small": "/img/productos/torta-nuez-480.webp",
+        "cutout": true
+      },
+      "available": true
+    },
+    {
+      "id": "porcion-trufada",
+      "category": "tortas",
+      "name": {
+        "es": "Porción de torta trufada",
+        "en": "Truffle cake slice"
+      },
+      "description": {
+        "es": "Tres capas de bizcocho con mousse de chocolate.",
+        "en": "Three layers of sponge with chocolate mousse."
+      },
+      "price": 4.75,
+      "image": {
+        "src": "/img/productos/porcion.webp",
+        "small": "/img/productos/porcion-480.webp",
+        "cutout": true
+      },
+      "available": true
+    },
+    {
+      "id": "brownies",
+      "category": "horneados",
+      "name": {
+        "es": "Brownies con dulce de leche",
+        "en": "Dulce de leche brownies"
+      },
+      "description": {
+        "es": "Caja de 4. Húmedos por dentro, con dulce de leche.",
+        "en": "Box of 4. Fudgy, topped with dulce de leche."
+      },
+      "price": 9,
+      "image": {
+        "src": "/img/productos/brownies.webp",
+        "small": "/img/productos/brownies-480.webp",
+        "cutout": true
+      },
+      "available": true
+    },
+    {
+      "id": "muffin",
+      "category": "horneados",
+      "name": {
+        "es": "Muffin doble chocolate",
+        "en": "Double chocolate muffin"
+      },
+      "description": {
+        "es": "Con trozos de chocolate 70 % en la masa y encima.",
+        "en": "With 70% chocolate chunks inside and on top."
+      },
+      "price": 3.25,
+      "image": {
+        "src": "/img/productos/muffin.webp",
+        "small": "/img/productos/muffin-480.webp",
+        "cutout": true
+      },
+      "available": true
+    },
+    {
+      "id": "galletas",
+      "category": "horneados",
+      "name": {
+        "es": "Galletas con trozos de chocolate",
+        "en": "Chocolate chunk cookies"
+      },
+      "description": {
+        "es": "Paquete de 5. Borde crujiente y centro suave.",
+        "en": "Pack of 5. Crisp edge, soft centre."
+      },
+      "price": 7.5,
+      "image": {
+        "src": "/img/productos/galletas.webp",
+        "small": "/img/productos/galletas-480.webp",
+        "cutout": true
+      },
+      "available": true
+    },
+    {
+      "id": "taza-malvaviscos",
+      "category": "bebidas",
+      "name": {
+        "es": "Chocolate caliente con malvaviscos",
+        "en": "Hot chocolate with marshmallows"
+      },
+      "description": {
+        "es": "Mezcla para 6 tazas espesas, con malvaviscos. No incluye la taza.",
+        "en": "Mix for 6 thick cups, with marshmallows. Mug not included."
+      },
+      "price": 7.5,
+      "image": {
+        "src": "/img/productos/taza-malvaviscos.webp",
+        "small": "/img/productos/taza-malvaviscos-480.webp",
+        "cutout": true
+      },
+      "available": true
+    },
+    {
+      "id": "cacao-polvo",
+      "category": "bebidas",
+      "name": {
+        "es": "Cacao puro en polvo",
+        "en": "Pure cacao powder"
+      },
+      "description": {
+        "es": "250 g sin azúcar, para bebidas y repostería.",
+        "en": "250 g unsweetened, for drinks and baking."
+      },
+      "price": 6,
+      "image": {
+        "src": "/img/productos/cacao-polvo.webp",
+        "small": "/img/productos/cacao-polvo-480.webp",
+        "cutout": true
+      },
+      "available": true
+    },
+    {
+      "id": "infusion",
+      "category": "bebidas",
+      "name": {
+        "es": "Infusión de cascarilla y especias",
+        "en": "Cacao husk and spice tea"
+      },
+      "description": {
+        "es": "120 g de cascarilla de cacao con cardamomo y pimienta dulce.",
+        "en": "120 g of cacao husk with cardamom and allspice."
+      },
+      "price": 5,
+      "image": {
+        "src": "/img/productos/infusion.webp",
+        "small": "/img/productos/infusion-480.webp",
+        "cutout": true
+      },
+      "available": true
+    },
+    {
+      "id": "mazorca",
+      "category": "bebidas",
+      "name": {
+        "es": "Mazorca fresca de cacao",
+        "en": "Fresh cacao pod"
+      },
+      "description": {
+        "es": "Una mazorca de Esmeraldas, para probar la pulpa fresca.",
+        "en": "One pod from Esmeraldas, to taste the fresh pulp."
+      },
+      "price": 4,
+      "image": {
+        "src": "/img/productos/mazorca.webp",
+        "small": "/img/productos/mazorca-480.webp",
+        "cutout": true
+      },
+      "available": false
+    }
+  ],
+  "promos": [
+    {
+      "id": "tarde-de-brownies",
+      "name": {
+        "es": "Merienda con descuento",
+        "en": "Afternoon treat, on offer"
+      },
+      "text": {
+        "es": "Brownies, muffins y galletas para compartir.",
+        "en": "Brownies, muffins and cookies to share."
+      },
+      "percent": 15,
+      "productIds": [
+        "brownies",
+        "muffin",
+        "galletas"
+      ],
+      "start": "2026-12-01",
+      "end": "2027-12-31",
+      "on": true
+    }
+  ],
+  "hours": [
+    {
+      "closed": true,
+      "open": "09:00",
+      "close": "14:00"
+    },
+    {
+      "closed": true,
+      "open": "10:00",
+      "close": "19:00"
+    },
+    {
+      "closed": false,
+      "open": "10:00",
+      "close": "19:00"
+    },
+    {
+      "closed": false,
+      "open": "10:00",
+      "close": "19:00"
+    },
+    {
+      "closed": false,
+      "open": "10:00",
+      "close": "19:00"
+    },
+    {
+      "closed": false,
+      "open": "10:00",
+      "close": "19:00"
+    },
+    {
+      "closed": false,
+      "open": "09:00",
+      "close": "14:00"
+    }
+  ],
+  "closures": [],
+  "faq": [
+    {
+      "id": "pago",
+      "q": {
+        "es": "¿Cómo pago mi pedido?",
+        "en": "How do I pay?"
+      },
+      "a": {
+        "es": "Por transferencia o en efectivo al retirar. Te enviamos los datos por WhatsApp al confirmar.",
+        "en": "By bank transfer, or cash on pickup. We send the details on WhatsApp when we confirm."
+      }
+    },
+    {
+      "id": "envio",
+      "q": {
+        "es": "¿Hacen entregas a domicilio?",
+        "en": "Do you deliver?"
+      },
+      "a": {
+        "es": "Sí, en el norte y centro de Quito, Cumbayá y Tumbaco. El envío cuesta desde $3 según la zona.",
+        "en": "Yes, in north and central Quito, Cumbayá and Tumbaco. Delivery starts at $3 depending on the area."
+      }
+    },
+    {
+      "id": "anticipacion",
+      "q": {
+        "es": "¿Con cuánta anticipación pido una torta?",
+        "en": "How early should I order a cake?"
+      },
+      "a": {
+        "es": "Las tortas enteras se piden con 24 horas. Lo demás sale el mismo día si pides antes de las 12:00.",
+        "en": "Whole cakes need 24 hours. Everything else goes out the same day if you order before 12:00."
+      }
+    },
+    {
+      "id": "regalo",
+      "q": {
+        "es": "¿Puedo pedirlo como regalo?",
+        "en": "Can I send it as a gift?"
+      },
+      "a": {
+        "es": "Sí. Escribe en la nota para quién es y añadimos una tarjeta escrita a mano.",
+        "en": "Yes. Say who it is for in the note and we add a handwritten card."
+      }
+    }
+  ]
+}
