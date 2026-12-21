@@ -43,7 +43,7 @@ src/
 supabase/panel.sql      tables, permissions and the publish function
 ```
 
-- **Astro 7, plain CSS, TypeScript.** The shop is static HTML with about 17 KB of its own JavaScript before compression. Only the panel loads Preact.
+- **Astro 7, plain CSS, TypeScript.** The shop is static HTML with about 27 KB of its own JavaScript before compression. Only the panel loads Preact.
 - **One set of render functions** draws the page at build time and again when newer content arrives, so the site, the preview and the published page can't disagree.
 - **Publishing is one database transaction** with a version check: if two people edit at once, the second one gets a warning instead of overwriting the first.
 - **Permissions live in the database** (row level security). `tests/panel-sql.test.ts` runs the real SQL in Postgres and checks that strangers can't publish, read drafts or upload photos.
