@@ -11,34 +11,29 @@ Tienda web con catálogo, carrito y pedidos por WhatsApp. El negocio recibe el p
 
 Señal de que la necesitan: responden "¿qué precio tiene?" muchas veces al día, o tienen el catálogo solo en fotos de Instagram.
 
-## Qué se personaliza
+## Lo que la diferencia: el dueño la maneja solo
 
-| Qué | Dónde está |
-|---|---|
-| Nombre, colores, tipografía y logo | `src/styles/global.css`, `Header.astro` |
-| Productos, precios, categorías y fotos | `src/data/products.json`, `src/assets/photos/` |
-| Número de WhatsApp, barrio u horario | `src/data/site.ts` |
-| Textos en español e inglés (o un solo idioma) | `src/i18n/ui.ts` |
-| Secciones (cómo pedir, FAQ, testimonios reales, ubicación) | `src/components/` |
-| Dominio propio y publicación en Netlify | configuración del hosting |
+Desde su celular cambia precios, fotos, agotados, promos con fecha, horario y textos. Ve cómo queda antes de publicar y puede volver atrás. En la reunión, abre `/panel/` y deja que cambie un precio: eso vende más que cualquier explicación.
+
+## Qué personalizas tú
+
+Colores, letras, logo, dominio, contenido inicial y fotos. Pasos completos en `docs/INSTALAR-CLIENTE.md`.
 
 ## Tiempo de entrega
 
-- **Versión básica** (sus productos, fotos, colores y número): **3 a 5 días hábiles** desde que el cliente envía fotos, precios y textos.
-- **Con ajustes de diseño o un idioma extra:** 1 a 2 semanas.
-- Incluye una ronda de cambios y una explicación corta de cómo pedir cambios después.
+**5 a 8 días hábiles** desde que el cliente envía fotos, precios y textos. Incluye una ronda de cambios y una clase corta del panel.
 
-## Precio sugerido
+## Precio sugerido (tú decides)
 
 | Servicio | Precio |
 |---|---|
-| Tienda con catálogo, carrito y pedidos por WhatsApp | **USD 250 – 400** (pago único) |
-| Mantenimiento mensual (cambios de precios y productos, hosting, revisión) | **USD 30 – 60 al mes** |
+| Tienda con panel propio, instalada con su contenido | **USD 450 a 750** (pago único) |
+| Mantenimiento mensual (dominio y servicios al día, copia de seguridad, revisión y soporte) | **USD 30 a 60 al mes** |
 
-Referencia: el rango bajo para 10 a 15 productos con fotos ya listas; el alto para más productos, dos idiomas o fotos que haya que preparar. Pedir 50 % al iniciar y 50 % al entregar.
+Pide 50 % al iniciar y 50 % al entregar. Deja por escrito quién paga dominio y base de datos, y que un diseño nuevo o una sección nueva se cobra aparte.
 
 ## Mensaje para ofrecerla por WhatsApp
 
-> Hola, [nombre]. Soy Linda, desarrolladora web. Vi que reciben pedidos de [productos] por WhatsApp. Hice una tienda web donde sus clientes ven el catálogo con precios, arman su pedido y se lo envían ya listo por WhatsApp, sin comisiones por venta. Aquí puede ver un ejemplo: [enlace a la demo]. Si le interesa, le preparo una con sus productos en unos días. ¿Le cuento los detalles?
+> Hola, [nombre]. Soy Linda, desarrolladora web. Vi que reciben pedidos de [productos] por WhatsApp. Hice una tienda web donde sus clientes ven el catálogo con precios, arman su pedido y se lo envían ya listo por WhatsApp, sin comisiones por venta. Usted mismo cambia precios, fotos y promos desde su celular. Aquí puede ver un ejemplo: [enlace a la demo]. Si le interesa, le preparo una con sus productos en unos días. ¿Le cuento los detalles?
 
-Antes de enviarlo: cambia [nombre], [productos] y el enlace a la demo (todavía no está publicada; falta el sí de Linda para subirla a Netlify).
+Antes de enviarlo: cambia [nombre], [productos] y [enlace a la demo] por https://dulce-cacao-demo.netlify.app (el panel de ejemplo está en /panel/).
