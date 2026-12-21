@@ -1,0 +1,114 @@
+---
+// La página completa. La usan / (español) y /en/ (inglés).
+import Base from '../layouts/Base.astro';
+import Region from './Region.astro';
+import Torn from './Torn.astro';
+import Cart from './Cart.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { initialContent } from '../lib/initial';
+import { tr } from '../lib/rules';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const content = await initialContent();
+const now = new Date();
+const ctx = { content, lang, now };
+const alt = lang === 'es' ? '/en/' : '/';
+// "<" escapado para que ningún texto pueda cerrar la etiqueta script.
+const data = JSON.stringify({ content, lang, now: now.toISOString() }).replace(/</g, '\\u003c');
+---
+
+<Base lang={lang} title={`${content.business.name} · ${tr(content.hero.title, lang)}`} description={t.metaDescription} altHref={alt} siteName={content.business.name}>
+  <a class="skip" href="#main">{t.skip}</a>
+  <Region name="notice" ctx={ctx} />
+
+  <header class="top">
+    <div class="wrap top__bar">
+      <a class="brand" href={lang === 'es' ? '/' : '/en/'}>
+        <svg viewBox="0 0 24 32" width="20" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <ellipse cx="12" cy="16.500" rx="9.500" ry="13.500"></ellipse><path d="M12 5v23M7 8.500c-1.800 5-1.800 11 0 16M17 8.500c1.800 5 1.800 11 0 16"></path>
+        </svg>
+        <Region name="brand" ctx={ctx} as="span" />
+      </a>
+      <nav id="menu" aria-label={t.menu}>
+        <a href="#productos">{t.shop}</a>
+        <a href="#cacao">{t.story}</a>
+        <a href="#pedir">{t.how}</a>
+        <a href="#visita">{t.visit}</a>
+      </nav>
+      <a class="lang" href={alt} hreflang={lang === 'es' ? 'en' : 'es'} aria-label={t.otherLang}>{lang === 'es' ? 'EN' : 'ES'}</a>
+      <button type="button" class="btn bag" data-cart-open aria-haspopup="dialog">{t.cart} <span class="bag__n" data-count>0</span><span class="visually-hidden">{t.inCart}</span></button>
+      <button type="button" class="burger" aria-expanded="false" aria-controls="menu" data-menu><span class="visually-hidden">{t.menu}</span><i></i><i></i></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero grain">
+      <div class="wrap hero__grid">
+        <Region name="hero" ctx={ctx} />
+        <Region name="heroPhoto" ctx={ctx} class="hero__photo" />
+      </div>
+      <Torn color="var(--cream)" side="bottom" seed={11} />
+    </section>
+
+    <div class="wrap"><Region name="facts" ctx={ctx} as="ul" class="facts" /></div>
+    <div class="wrap"><Region name="categories" ctx={ctx} as="ul" class="cats" /></div>
+    <div class="wrap"><Region name="promo" ctx={ctx} class="promos" /></div>
+
+    <section class="shop wrap" id="productos" aria-labelledby="shop-title">
+      <div class="shop__head">
+        <h2 id="shop-title">{t.catalogTitle}</h2>
+        <label class="search"><span class="visually-hidden">{t.search}</span><input type="search" placeholder={t.search} autocomplete="off" data-search-input /></label>
+      </div>
+      <Region name="chips" ctx={ctx} class="chips" role="group" aria-label={t.filter} />
+      <p class="visually-hidden" role="status" data-status></p>
+      <Region name="products" ctx={ctx} as="ul" class="grid" />
+      <div class="none" data-none hidden><p>{t.empty}</p><button type="button" class="btn" data-clear>{t.clear}</button></div>
+    </section>
+
+    <section class="cacao grain" id="cacao">
+      <Torn color="var(--cream)" side="top" seed={23} />
+      <div class="wrap cacao__grid">
+        <Region name="story" ctx={ctx} class="cacao__text" />
+        <div class="cacao__photos">
+          <img src="/img/mazorcas-verdes-640.webp" srcset="/img/mazorcas-verdes-640.webp 597w, /img/mazorcas-verdes.webp 1213w" sizes="(min-width: 900px) 300px, 45vw" alt={lang === 'es' ? 'Mazorcas de cacao verdes en el árbol' : 'Green cacao pods on the tree'} loading="lazy" width="597" height="896" />
+          <img src="/img/tostado-640.webp" srcset="/img/tostado-640.webp 640w, /img/tostado.webp 1300w" sizes="(min-width: 900px) 420px, 45vw" alt={lang === 'es' ? 'Granos de cacao durante el tostado' : 'Cacao beans being roasted'} loading="lazy" width="640" height="427" />
+          <img src="/img/templado-640.webp" srcset="/img/templado-640.webp 597w, /img/templado.webp 1213w" sizes="(min-width: 900px) 420px, 45vw" alt={lang === 'es' ? 'Chocolate derretido llenando un molde' : 'Melted chocolate filling a mould'} loading="lazy" width="597" height="896" />
+        </div>
+      </div>
+      <Torn color="var(--cream)" side="bottom" seed={37} />
+    </section>
+
+    <section class="help wrap" id="pedir">
+      <div>
+        <h2>{t.howTitle}</h2>
+        <ol class="steps">
+          <li><h3>{t.how1}</h3><p>{t.how1t}</p></li>
+          <li><h3>{t.how2}</h3><p>{t.how2t}</p></li>
+          <li><h3>{t.how3}</h3><p>{t.how3t}</p></li>
+        </ol>
+      </div>
+      <div><h2>{t.faqTitle}</h2><Region name="faq" ctx={ctx} class="faq" /></div>
+    </section>
+  </main>
+
+  <footer class="foot grain" id="visita">
+    <Torn color="var(--cream)" side="top" seed={53} />
+    <div class="wrap foot__grid">
+      <h2>{t.visitTitle}</h2>
+      <div><h3>{t.hours}</h3><Region name="hours" ctx={ctx} as="dl" class="hours" /></div>
+      <div><h3>{t.contact}</h3><Region name="contact" ctx={ctx} class="contact" /></div>
+    </div>
+    <div class="wrap foot__end">
+      <p>{t.demo}</p>
+      <p><a href={lang === 'es' ? '/creditos/' : '/en/credits/'}>{t.credits}</a><a href="/panel/">{t.owner}</a></p>
+    </div>
+  </footer>
+
+  <Cart lang={lang} />
+  <script type="application/json" id="site-data" set:html={data} />
+  <script>import '../scripts/site';</script>
+</Base>

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../i18n/ui';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+const photos = [30910224, 14719702, 10249461, 17701795, 4693168, 7243524, 6167328, 20030846, 10002425, 5662095, 33662910, 39520216, 11127831, 6036020];
+---
+
+<Base lang={lang} title={es ? 'Créditos de las fotos · Dulce Cacao' : 'Photo credits · Dulce Cacao'} description={es ? 'Origen de las fotos de esta demo.' : 'Where the photos in this demo come from.'} altHref={es ? '/en/credits/' : '/creditos/'} siteName="Dulce Cacao">
+  <main class="wrap credits">
+    <h1>{es ? 'Créditos de las fotos' : 'Photo credits'}</h1>
+    <p>{es ? 'Fotos con licencia libre de Pexels. Son de muestra, hasta tener las fotos del negocio.' : 'Free-licence photos from Pexels. They are stand-ins until the business has its own.'}</p>
+    <ul>{photos.map((id) => <li><a href={`https://www.pexels.com/photo/${id}/`} target="_blank" rel="noopener noreferrer">Pexels {id}</a></li>)}</ul>
+    <p><a class="btn" href={es ? '/' : '/en/'}>{es ? 'Volver a la tienda' : 'Back to the shop'}</a></p>
+  </main>
+</Base>
