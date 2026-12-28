@@ -8,6 +8,10 @@ export const tr = (text: Bi, lang: Lang) => text[lang].trim() || text[lang === '
 
 export const cents = (price: number) => Math.round(price * 100);
 export const money = (c: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(c / 100);
+export const BIG = 'cambia mucho, revisa el punto';
+/** "$1.80 → $2.00". Un salto de 4 veces o más casi siempre es un punto olvidado: se avisa antes de publicar. */
+export const priceChange = (a: number, b: number) =>
+  `${money(cents(a))} → ${money(cents(b))}${a > 0 && b > 0 && (b >= a * 4 || b <= a / 4) ? ` (${BIG})` : ''}`;
 
 /** Sin tildes ni mayúsculas, para buscar "cafe" y encontrar "Café". */
 export const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -249,7 +253,7 @@ export function changes(a: Content, b: Content): string[] {
   const es = (x: Bi) => tr(x, 'es');
   const out = [
     ...listChanges(a.products, b.products, (p) => es(p.name), (p, q) => [
-      ...(p.price !== q.price ? [`precio ${money(cents(p.price))} → ${money(cents(q.price))}`] : []),
+      ...(p.price !== q.price ? [`precio ${priceChange(p.price, q.price)}`] : []),
       ...(p.available !== q.available ? [q.available ? 'disponible otra vez' : 'agotado'] : []),
       ...(!same(p.image, q.image) ? ['foto'] : []),
       ...(!same([p.name, p.description], [q.name, q.description]) ? ['textos'] : []),

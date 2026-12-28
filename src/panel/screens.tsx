@@ -92,7 +92,7 @@ export function Products({ c, set, go, upload, opened }: Screen) {
         <li key={x.id}>
           <button type="button" class="open" onClick={() => go('productos', x.id)}><Thumb img={x.image} color={colorOf(c, x)} /><span><b>{name(x)}</b><small>{x.available ? 'Editar' : 'Agotado'}</small></span></button>
           <PriceInput hideLabel label={`Precio de ${name(x)}`} value={x.price} onInput={(price) => put({ ...x, price })} />
-          <Switch hideLabel label={`${name(x)} disponible`} on={x.available} onChange={(available) => put({ ...x, available })} />
+          <Switch state={x.available ? 'Disponible' : 'Agotado'} label={`${name(x)} disponible`} on={x.available} onChange={(available) => put({ ...x, available })} />
           {!q && <Moves i={i} n={c.products.length} name={name(x)} move={(to) => set({ ...c, products: moved(c.products, i, to) })} />}
         </li>
       ))}</ul>
