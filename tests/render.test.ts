@@ -47,7 +47,9 @@ describe('el pedido', () => {
     const list = lines(setQty({}, p.id, 2), c, 'es', now);
     const each = Math.round((Math.round(p.price * 100) * (100 - promo.percent)) / 100);
     expect(sum(list, 'total')).toBe(each * 2);
-    const url = orderUrl(list, c, 'es', { name: 'Ana & José', home: true, note: '¿Con vela?' });
+    const url = orderUrl(list, c, 'es', { name: 'Ana & José', home: true, address: 'Calle 5 & Loja', note: '¿Con vela?' });
+    expect(decodeURIComponent(url)).toContain('Dirección: Calle 5 & Loja');
+    expect(decodeURIComponent(orderUrl(list, c, 'es', { name: 'Ana & José', home: false, address: 'Calle 5 & Loja', note: '¿Con vela?' }))).not.toContain('Calle 5');
     expect(url).toContain('593999999999');
     expect(decodeURIComponent(url)).toContain('Ana & José');
   });

@@ -39,7 +39,7 @@ export function lines(cart: Cart, content: Content, lang: Lang, now: Date) {
 export type Line = ReturnType<typeof lines>[number];
 export const sum = (list: Line[], key: 'total' | 'saved' | 'qty') => list.reduce((n, l) => n + l[key], 0);
 
-export function orderUrl(list: Line[], content: Content, lang: Lang, d: { name: string; home: boolean; note: string }) {
+export function orderUrl(list: Line[], content: Content, lang: Lang, d: { name: string; home: boolean; address: string; note: string }) {
   const t = ui[lang];
   const text = [
     t.hello.replace('{name}', () => content.business.name), '',
@@ -47,6 +47,7 @@ export function orderUrl(list: Line[], content: Content, lang: Lang, d: { name: 
     `${t.total}: ${money(sum(list, 'total'))}`,
     `${t.msgName}: ${d.name}`,
     `${t.delivery}: ${d.home ? t.home : t.pickup}`,
+    ...(d.home && d.address ? [`${t.msgAddress}: ${d.address}`] : []),
     ...(d.note ? [`${t.note.replace(/ \(.*/, '')}: ${d.note}`] : []),
   ].join('\n');
   return `https://wa.me/${content.business.whatsapp}?text=${encodeURIComponent(text)}`;
