@@ -43,14 +43,14 @@ describe('el pedido', () => {
     const c = base();
     const promo = c.promos[0];
     const p = c.products.find((x) => promo.productIds.includes(x.id) && x.available)!;
-    c.business.whatsapp = '593999999999';
+    c.business.whatsapp = '12025550123';
     const list = lines(setQty({}, p.id, 2), c, 'es', now);
     const each = Math.round((Math.round(p.price * 100) * (100 - promo.percent)) / 100);
     expect(sum(list, 'total')).toBe(each * 2);
     const url = orderUrl(list, c, 'es', { name: 'Ana & José', home: true, address: 'Calle 5 & Loja', note: '¿Con vela?' });
     expect(decodeURIComponent(url)).toContain('Dirección: Calle 5 & Loja');
     expect(decodeURIComponent(orderUrl(list, c, 'es', { name: 'Ana & José', home: false, address: 'Calle 5 & Loja', note: '¿Con vela?' }))).not.toContain('Calle 5');
-    expect(url).toContain('593999999999');
+    expect(url).toContain('12025550123');
     expect(decodeURIComponent(url)).toContain('Ana & José');
   });
   it('saca del pedido lo que se agotó y avisa', () => {
