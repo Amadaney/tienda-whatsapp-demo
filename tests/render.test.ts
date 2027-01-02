@@ -3,6 +3,7 @@ import factory from '../src/data/contenido.json';
 import { fit, lines, orderUrl, setQty, sum } from '../src/lib/cart';
 import { regions, type RegionName } from '../src/lib/render';
 import { changes, clean, problems } from '../src/lib/rules';
+import { isExample } from '../src/scripts/demo';
 
 const now = new Date('2026-12-22T15:00:00Z');
 const base = () => clean(structuredClone(factory));
@@ -70,5 +71,14 @@ describe('antes de publicar', () => {
     c.products.unshift({ ...c.products[0], id: 'nuevo', name: { es: '', en: '' }, price: 0 });
     expect(problems(c).every((x) => x.id === 'nuevo')).toBe(true);
     expect(changes(base(), c)).toEqual(['Producto: se agregó uno sin nombre']);
+  });
+});
+
+describe('modo demo de WhatsApp', () => {
+  it('reconoce el número de ejemplo y se apaga con uno real', () => {
+    expect(isExample(`https://wa.me/${base().business.whatsapp}?text=Hola`)).toBe(true);
+    expect(isExample('https://wa.me/12025550147')).toBe(true);
+    expect(isExample('https://wa.me/12025551234?text=Hola')).toBe(false);
+    expect(isExample('https://wa.me/593000000000')).toBe(false);
   });
 });

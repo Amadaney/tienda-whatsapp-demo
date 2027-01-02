@@ -5,6 +5,7 @@ import { regions, type RegionName } from '../lib/render';
 import { clean, money, plain } from '../lib/rules';
 import { onDemoPublish, readPublished } from '../lib/store';
 import type { Content, Lang } from '../lib/types';
+import { openWhatsApp, watchLinks } from './demo';
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string, from: ParentNode = document) => from.querySelector<T>(s)!;
 const $$ = <T extends HTMLElement = HTMLElement>(s: string, from: ParentNode = document) => [...from.querySelectorAll<T>(s)];
@@ -16,6 +17,7 @@ const factory = start.content;
 let content = factory;
 /** true dentro del panel: muestra el borrador y no abre WhatsApp. */
 const preview = window.parent !== window && new URLSearchParams(location.search).has('vista-previa');
+if (!preview) watchLinks();
 
 // ---------- Contenido ----------
 
@@ -197,7 +199,7 @@ form.addEventListener('submit', (e) => {
   if (preview) return;
   const f = new FormData(form);
   const href = orderUrl(lines(cart, content, lang, new Date()), content, lang, { name, home: wantsHome(), address: addressInput.value.trim(), note: String(f.get('note') ?? '').trim() });
-  window.open(href, '_blank', 'noopener');
+  openWhatsApp(href);
 });
 dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
 dialog.addEventListener('close', () => ($('[data-gone]').hidden = undoBox.hidden = true));
