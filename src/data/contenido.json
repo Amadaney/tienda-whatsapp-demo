@@ -10,8 +10,8 @@
     "email": "hola@dulce-cacao.example",
     "instagram": "",
     "delivery": {
-      "es": "Entrega en Quito en 24 h",
-      "en": "Delivery in Quito within 24 h"
+      "es": "Entrega en Quito en 24 h",
+      "en": "Delivery in Quito within 24 h"
     },
     "timezone": "America/Guayaquil"
   },
@@ -128,8 +128,8 @@
         "en": "Ganache and pistachio cake"
       },
       "description": {
-        "es": "10 porciones, ganache 64 % y pistacho tostado. Pedido con 24 h.",
-        "en": "Serves 10, 64% ganache and toasted pistachio. Order 24 h ahead."
+        "es": "10 porciones, ganache 64 % y pistacho tostado. Pedido con 24 h.",
+        "en": "Serves 10, 64% ganache and toasted pistachio. Order 24 h ahead."
       },
       "price": 32,
       "image": {
@@ -147,8 +147,8 @@
         "en": "Walnut and caramel cake"
       },
       "description": {
-        "es": "10 porciones, crema de vainilla y nueces. Pedido con 24 h.",
-        "en": "Serves 10, vanilla cream and walnuts. Order 24 h ahead."
+        "es": "10 porciones, crema de vainilla y nueces. Pedido con 24 h.",
+        "en": "Serves 10, vanilla cream and walnuts. Order 24 h ahead."
       },
       "price": 29,
       "image": {

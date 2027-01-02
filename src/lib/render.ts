@@ -2,7 +2,7 @@
 // Astro las usa al construir la página (buena para Google) y el navegador las vuelve a usar
 // cuando hay contenido más nuevo o en la vista previa del panel. Todo texto pasa por esc().
 import { ui } from '../i18n/ui';
-import { activePromos, dayNames, groupHours, localNow, money, openState, plain, priceOf, tr } from './rules';
+import { activePromos, dayNames, groupHours, money, openState, plain, priceOf, tr } from './rules';
 import type { Content, Img, Lang } from './types';
 
 export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -101,7 +101,7 @@ export const regions = {
           <p class="promo__off"><span>${p.percent} %</span> ${ui[lang].off}</p>
           <h2>${esc(tr(p.name, lang))}</h2>
           <p>${esc(tr(p.text, lang))}</p>
-          <p class="promo__date">${ui[lang].promoUntil} ${longDate(p.end, lang)}${p.end.slice(0, 4) === localNow(now, content.business.timezone).date.slice(0, 4) ? '' : `${lang === 'es' ? ' de' : ','} ${p.end.slice(0, 4)}`}</p>
+          <p class="promo__date">${ui[lang].promoUntil} ${longDate(p.end, lang)}${lang === 'es' ? ' de' : ','} ${p.end.slice(0, 4)}</p>
           <a class="btn btn--light" href="#productos" data-go-promo="${p.id}">${ui[lang].promoCta}</a>
         </div><div class="promo__photos n${items.length}">${items.map((x) => `<span>${picture(x.image, '(min-width: 900px) 260px, 32vw')}</span>`).join('')}</div></article>`;
       })
